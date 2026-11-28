@@ -3,7 +3,7 @@
   "private": true,
   "description": "Packaging and publishing tools for the VS Code extension, pinned with a lockfile. Not part of the extension.",
   "devDependencies": {
-    "@vscode/vsce": "4.1.0",
+    "@vscode/vsce": "4.1.1",
     "ovsx": "1.3.0"
   }
 }
