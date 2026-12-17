@@ -100,7 +100,8 @@ jobs:
       pull-requests: write
     steps:
       - name: Maximize Build Space
-        uses: jlumbroso/free-disk-space@main
+        # Pinned to a commit: the action moved to a new org (lumbroso-commons) in 2026; review the diff before bumping.
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6  # v2.0.0
         with:
           preinstalled-runtimes: false
           large-packages: false
@@ -118,7 +119,7 @@ jobs:
           java-version: 21
 
       - name: Qodana - Code Inspection
-        uses: JetBrains/qodana-action@v2026.2.2
+        uses: JetBrains/qodana-action@v2026.3.2
         with:
           cache-default-branch-only: true
           args: --project-dir intellij
@@ -133,14 +134,14 @@ jobs:
       # The verified IDEs need several GB. Removing Android and .NET frees enough. Also removing Haskell, Docker
       # images and swap, as before, took over two minutes.
       - name: Maximize Build Space
-        uses: jlumbroso/free-disk-space@main
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6  # v2.0.0
         with:
           android: true
           dotnet: true
           haskell: false
           large-packages: false
           docker-images: false
-          tool-cache: false
+          preinstalled-runtimes: false
           swap-storage: false
 
       - name: Fetch Sources
