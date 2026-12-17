@@ -15,6 +15,6 @@
 4. 009 public website on GitHub Pages (owner's request, 2026-11-17)
 
 ## Blocked / decisions for owner
-- **Dependency upgrades (audit 2026-12-17; tests green on main).** Choose: **wave (a) only (recommended)** / (a)+(b) / hold all. (a) = vsce 4.1.1, ovsx 1.4.0, minimatch override 11.0.8 (clears both moderate advisories in the dev-only packaging tools; replaces PR #17, whose 11.0.1 clears only one), Gradle 9.9.3, IntelliJ Platform Gradle Plugin 2.20.1, Qodana 2026.3.2, Kotlin 2.5.0, pin free-disk-space to a SHA. (b), one branch each + review: TypeScript 7 (#15), ktlint 15 (#34), download-artifact v8 (#13). Close with reason: #5, #2 (stale duplicates), #35 @types/node 26, #28 @types/vscode 1.146 (both must match the VS Code 1.90 / Node 20 floor); add Dependabot ignore rules for those two majors. Hold: test-electron 4 (needs Node 24.5), platform floor/JDK.
+- Dependency wave (a), owner-chosen 2026-12-17: PR #36 in hub review. Not chosen and left open: #15, #34, #13, #31, #35, #28.
 - Optional: Open VSX namespace `spsoni` + token (`OVSX_PAT`) for VSCodium/Cursor users.
 - macOS signing/notarization (Apple Developer account) and Windows signing, before 007/008 ship.
