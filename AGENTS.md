@@ -121,6 +121,17 @@ or the workflow changes. It no longer drafts releases. JetBrains plugin tags sta
 
 ## Decisions & lessons log (newest first — keep this current)
 
+- **2026-12-17 — dependency audit, wave (a) (owner chose "wave (a) only"; PR #36).** Pins and policy are in
+  `docs/compass/built/dependencies.md`. Lessons:
+  - **Re-check the fix range when you apply an override, not just when you plan it.** minimatch 11.0.8 (the audit's
+    plan) was hit by a newer advisory (GHSA-3924), so we used 11.0.10.
+  - **Pin third-party actions to a SHA.** `jlumbroso/free-disk-space@main` had moved to a new org, and new maintainers
+    had made a breaking v2.0.0. Read the action.yml diff before bumping.
+  - Bumping the Gradle wrapper needs `--gradle-distribution-sha256-sum` (we pin the checksum) and the
+    `gradleVersion` property in `gradle.properties`.
+  - Held at their floors on purpose (close their Dependabot PRs with a reason): `@types/vscode` 1.90,
+    `@types/node` 20, `platformVersion` 2025.3.6 / JDK 21.
+
 - **2026-11-18 — VS Code extension (Compass stories 004–005).** Owner decisions: zero runtime dependencies (own ZIP
   code), publisher `spsoni`, tags `vscode-vX.Y.Z`. Each layer got an independent review that wasn't anchored on the
   author's view, and each found real bugs. Lessons:
