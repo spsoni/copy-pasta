@@ -15,6 +15,6 @@
 4. 009 public website on GitHub Pages (owner's request, 2026-11-17)
 
 ## Blocked / decisions for owner
-- Dependency wave (a), owner-chosen 2026-12-17: PR #36 in hub review. Not chosen and left open: #15, #34, #13, #31, #35, #28.
+- Dependency wave (a) merged 2026-12-17 (#36). Not chosen and left open: #15, #34, #13, #31, #35, #28.
 - Optional: Open VSX namespace `spsoni` + token (`OVSX_PAT`) for VSCodium/Cursor users.
 - macOS signing/notarization (Apple Developer account) and Windows signing, before 007/008 ship.
