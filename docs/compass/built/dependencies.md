@@ -34,7 +34,8 @@ What's on main for build, test and packaging dependencies. Last rewritten for PR
 
 ## Not taken
 - **ktlint Gradle plugin 15 (#34)**: `make check` passed with it and it reformatted nothing, but 15.0.1 was 9 days old
-  on 2026-12-20 (the rule is 14). The grouped `gradle-major` PR proposes it again after the cooldown.
+  on 2026-12-20 (the rule is 14). Closing #34 made Dependabot skip 15.0.1, so the grouped
+  `gradle-major` PR proposes the next 15.x release; to take 15.0.1 sooner, reopen #34.
 - **@types/vscode 1.146 (#28), @types/node 26 (#35)**: held at the floors above; closed, and now ignored by Dependabot.
 - **Kotlin 2.6 will likely drop `apiVersion` 2.2**, the IDE 2025.3 floor. Kotlin 2.5 deprecates it (the warning is new
   in 2.5; 2.4.21 was silent). Before taking Kotlin 2.6, the owner decides whether to raise the floor to the first IDE

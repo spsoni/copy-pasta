@@ -127,7 +127,8 @@ or the workflow changes. It no longer drafts releases. JetBrains plugin tags sta
     four (gradle and actions had none). `@types/vscode` (all) and `@types/node` (majors) are ignored: they are floors.
   - Taken, each after a local check: TypeScript 7.0.2 (`make vscode-check`, 122 tests; emitted JS byte-identical to
     6.0.3), Kotlin 2.5.0 (`make check`, `make interop`), download-artifact v8 (the counterpart of upload v7).
-  - Not taken: ktlint Gradle plugin 15 passed but was 9 days old; the grouped PR brings it back after the cooldown.
+  - Not taken: ktlint Gradle plugin 15 passed but was 9 days old. Closing a Dependabot PR makes it skip that
+    exact version, so the next 15.x comes back in the grouped major PR (or reopen #34).
   - Lessons: **compare the compiled output, not just the tests, for a compiler major.** A byte diff of `out/` is
     cheap proof. **TypeScript 7 adds ~20 platform-native optional packages** (`@typescript/typescript-<os>-<arch>`,
     same publisher and version, no install scripts). **Kotlin 2.5 deprecates `apiVersion` 2.2**: the next Kotlin
