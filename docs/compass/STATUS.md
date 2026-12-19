@@ -15,8 +15,6 @@
 4. 009 public website on GitHub Pages (owner's request, 2026-11-17)
 
 ## Blocked / decisions for owner
-- Dependencies 2026-12-20: Dependabot grouped; TypeScript 7, Kotlin 2.5, download-artifact v8 taken; #28/#35 closed
-  (floors). **Merge #39 (ktlint-gradle 15.0.0) after 2026-12-21 21:44Z, at 6279a92 only** (hub VERIFIED; a
-  rebase needs a new review). Before Kotlin 2.6: raise the IDE 2025.3 floor or hold Kotlin at 2.5?
-- Optional: Open VSX namespace `spsoni` + token (`OVSX_PAT`) for VSCodium/Cursor users.
+- **Merge #39 (ktlint-gradle 15.0.0) after 2026-12-21 21:44Z, at 6279a92 only** (hub VERIFIED; rebase = new review).
+- Owner: before Kotlin 2.6, raise the IDE 2025.3 floor or hold Kotlin at 2.5? · Optional Open VSX token (`OVSX_PAT`).
 - macOS signing/notarization (Apple Developer account) and Windows signing, before 007/008 ship.
