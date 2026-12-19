@@ -16,6 +16,7 @@
 
 ## Blocked / decisions for owner
 - Dependencies 2026-12-20: Dependabot grouped; TypeScript 7, Kotlin 2.5, download-artifact v8 taken; #28/#35 closed
-  (floors); ktlint 15 after its cooldown. Before Kotlin 2.6: raise the IDE 2025.3 floor or hold Kotlin at 2.5?
+  (floors). **Merge #39 (ktlint-gradle 15.0.0) after 2026-12-21 21:44Z, at 6279a92 only** (hub VERIFIED; a
+  rebase needs a new review). Before Kotlin 2.6: raise the IDE 2025.3 floor or hold Kotlin at 2.5?
 - Optional: Open VSX namespace `spsoni` + token (`OVSX_PAT`) for VSCodium/Cursor users.
 - macOS signing/notarization (Apple Developer account) and Windows signing, before 007/008 ship.

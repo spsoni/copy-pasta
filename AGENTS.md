@@ -129,6 +129,9 @@ or the workflow changes. It no longer drafts releases. JetBrains plugin tags sta
     6.0.3), Kotlin 2.5.0 (`make check`, `make interop`), download-artifact v8 (the counterpart of upload v7).
   - Not taken: ktlint Gradle plugin 15 passed but was 9 days old. Closing a Dependabot PR makes it skip that
     exact version, so the next 15.x comes back in the grouped major PR (or reopen #34).
+  - **Dependabot's cooldown doesn't hold back Gradle plugins**: grouped PR #39 proposed ktlint-gradle 15.0.0 at 12
+    days old (probably because Dependabot can't read Plugin Portal release dates). Check a Gradle plugin's release
+    date yourself; a PR that is too new stays open with a "merge after" date, since closing it skips that version.
   - Lessons: **compare the compiled output, not just the tests, for a compiler major.** A byte diff of `out/` is
     cheap proof. **TypeScript 7 adds ~20 platform-native optional packages** (`@typescript/typescript-<os>-<arch>`,
     same publisher and version, no install scripts). **Kotlin 2.5 deprecates `apiVersion` 2.2**: the next Kotlin

@@ -1,6 +1,6 @@
 # Built: dependencies and supply-chain pins
 
-What's on main for build, test and packaging dependencies. Last rewritten for PR #36 (wave (a), 2026-12-17).
+What's on main for build, test and packaging dependencies. Last rewritten for PRs #37 and #38 (Dependabot groups, majors, 2026-12-20).
 
 ## Policy
 - **VS Code extension: zero runtime dependencies.** CI fails if `dependencies` is non-empty. Dev dependencies are
