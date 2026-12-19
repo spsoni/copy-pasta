@@ -28,9 +28,12 @@ What's on main for build, test and packaging dependencies. Last rewritten for PR
 - A major group PR is taken only after a local `make check` / `make vscode-check` and green CI; one that fails is closed
   with a reason and, if it can't be fixed soon, an `ignore` for that major is added here and in AGENTS.md.
 
-## Current pins (wave (a))
+## Current pins (wave (a) + majors 2026-12-20)
 | Dependency | Version |
 |---|---|
+| typescript (/vscode) | 7.0.2: the native compiler; emitted JS byte-identical to 6.0.3 (only source maps differ) |
+| Kotlin Gradle plugin | 2.5.0: warns that `apiVersion` 2.2 is deprecated (see below) |
+| actions/download-artifact | v8: pairs with upload-artifact v7 (v8 handles v7's direct uploads); a digest mismatch now fails the job |
 | @vscode/vsce (tools) | 4.1.1 |
 | ovsx (tools) | 1.4.0 |
 | minimatch (tools, override) | 11.0.10: clears GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w |
@@ -39,9 +42,14 @@ What's on main for build, test and packaging dependencies. Last rewritten for PR
 | Qodana Gradle plugin + action | 2026.3.2 |
 | jlumbroso/free-disk-space | `ceedf095f4ec1a097402bc6bd80831f2e1a6fde6` (v2.0.0) |
 
-## Not taken (owner decision 2026-12-17: wave (a) only)
-These need their own branch and a full review: TypeScript 7 (#15), ktlint 15 (#34), download-artifact v8 (#13) and
-Kotlin 2.5 (#31).
+## Not taken
+- **ktlint Gradle plugin 15 (#34)**: `make check` passed with it and it reformatted nothing, but 15.0.1 was 9 days old
+  on 2026-12-20 (the rule is 14). Closing #34 made Dependabot skip 15.0.1, so the grouped
+  `gradle-major` PR proposes the next 15.x release; to take 15.0.1 sooner, reopen #34.
+- **@types/vscode 1.146 (#28), @types/node 26 (#35)**: held at the floors above; closed, and now ignored by Dependabot.
+- **Kotlin 2.6 will likely drop `apiVersion` 2.2**, the IDE 2025.3 floor. Kotlin 2.5 deprecates it (the warning is new
+  in 2.5; 2.4.21 was silent). Before taking Kotlin 2.6, the owner decides whether to raise the floor to the first IDE
+  that bundles Kotlin stdlib 2.3+ (`pluginSinceBuild`, `platformVersion`, `apiVersion` together) or hold Kotlin at 2.5.
 
 ## Lessons
 - **Check the newest fix range again before pinning an override.** The audit's minimatch 11.0.8 was overtaken by an

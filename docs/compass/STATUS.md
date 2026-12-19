@@ -15,6 +15,7 @@
 4. 009 public website on GitHub Pages (owner's request, 2026-11-17)
 
 ## Blocked / decisions for owner
-- Dependency wave (a) merged 2026-12-17 (#36). Not chosen and left open: #15, #34, #13, #31, #35, #28.
+- Dependencies 2026-12-20: Dependabot grouped; TypeScript 7, Kotlin 2.5, download-artifact v8 taken; #28/#35 closed
+  (floors); ktlint 15 after its cooldown. Before Kotlin 2.6: raise the IDE 2025.3 floor or hold Kotlin at 2.5?
 - Optional: Open VSX namespace `spsoni` + token (`OVSX_PAT`) for VSCodium/Cursor users.
 - macOS signing/notarization (Apple Developer account) and Windows signing, before 007/008 ship.
