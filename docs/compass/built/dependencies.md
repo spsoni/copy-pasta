@@ -16,7 +16,15 @@ What's on main for build, test and packaging dependencies. Last rewritten for PR
   - `@types/node` 20 = the Node that VS Code 1.90 runs;
   - `platformVersion` 2025.3.6, Kotlin `apiVersion` 2.2 and JDK 21 = the IDE 253 floor.
 
-  Dependabot PRs that raise these are closed with a reason.
+  `.github/dependabot.yml` ignores `@types/vscode` entirely and `@types/node` majors, so Dependabot no longer proposes
+  them. Raise a floor only as a recorded decision, together with what it guards (`engines.vscode`, `pluginSinceBuild`).
+
+## Dependabot (2026-12-20)
+- **Grouped:** each ecosystem (gradle `/intellij`, npm `/vscode`, npm `/vscode/tools`, github-actions) opens at most
+  two PRs a week: `<ecosystem>-minor-patch` and `<ecosystem>-major`. This keeps the repo within the two-open-PRs rule.
+- **Cooldown 14 days on all four ecosystems** (gradle and actions had none before), matching the two-weeks-old rule.
+- A major group PR is taken only after a local `make check` / `make vscode-check` and green CI; one that fails is closed
+  with a reason and, if it can't be fixed soon, an `ignore` for that major is added here and in AGENTS.md.
 
 ## Current pins (wave (a))
 | Dependency | Version |
