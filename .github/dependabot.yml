@@ -35,6 +35,7 @@ updates:
     ignore:
       # Must equal engines.vscode (^1.90.0): newer typings would let the extension call APIs that 1.90 lacks.
       # Raise both together, as a recorded decision, never through Dependabot.
+      # When engines.vscode is raised, update or remove this ignore in the same PR (nothing else will remind you).
       - dependency-name: "@types/vscode"
       # Must match the Node that VS Code 1.90 runs (Node 20), so newer Node APIs can't slip in. 20.x patches still come.
       - dependency-name: "@types/node"

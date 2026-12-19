@@ -18,6 +18,8 @@ What's on main for build, test and packaging dependencies. Last rewritten for PR
 
   `.github/dependabot.yml` ignores `@types/vscode` entirely and `@types/node` majors, so Dependabot no longer proposes
   them. Raise a floor only as a recorded decision, together with what it guards (`engines.vscode`, `pluginSinceBuild`).
+  **Raise `engines.vscode` → update or remove the `@types/vscode` ignore in the same PR**: with a blanket ignore,
+  nothing else will remind anyone.
 
 ## Dependabot (2026-12-20)
 - **Grouped:** each ecosystem (gradle `/intellij`, npm `/vscode`, npm `/vscode/tools`, github-actions) opens at most
